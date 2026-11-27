@@ -1,3 +1,4 @@
+import VendorChrome, { NormalPagesOnly } from "./VendorChrome";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -43,7 +44,7 @@ export default function RootLayout({ children }) {
           }}
         />
         {/* Meta Pixel */}
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <NormalPagesOnly><Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -64,12 +65,13 @@ export default function RootLayout({ children }) {
             fbq('init', '1005345295218015');
             fbq('track', 'PageView');
           `}
-        </Script>
+        </Script></NormalPagesOnly>
       </head>
 
       <body
         className={`${jakarta.variable} ${spaceGrotesk.variable} overflow-x-clip bg-background font-sans text-foreground antialiased transition-colors selection:bg-burnt-orange selection:text-white`}
       >
+        <VendorChrome vendorContent={children}>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
@@ -234,6 +236,7 @@ export default function RootLayout({ children }) {
             ]),
           }}
         />
+        </VendorChrome>
       </body>
     </html>
   );
