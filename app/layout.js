@@ -1,3 +1,4 @@
+import CareersChrome, {CareersNormalPagesOnly} from "./CareersChrome";
 import VendorChrome, { NormalPagesOnly } from "./VendorChrome";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
@@ -44,7 +45,7 @@ export default function RootLayout({ children }) {
           }}
         />
         {/* Meta Pixel */}
-        <NormalPagesOnly><Script id="meta-pixel" strategy="afterInteractive">
+        <CareersNormalPagesOnly><NormalPagesOnly><Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -65,12 +66,13 @@ export default function RootLayout({ children }) {
             fbq('init', '1005345295218015');
             fbq('track', 'PageView');
           `}
-        </Script></NormalPagesOnly>
+        </Script></NormalPagesOnly></CareersNormalPagesOnly>
       </head>
 
       <body
         className={`${jakarta.variable} ${spaceGrotesk.variable} overflow-x-clip bg-background font-sans text-foreground antialiased transition-colors selection:bg-burnt-orange selection:text-white`}
       >
+        <CareersChrome publicContent={children}>
         <VendorChrome vendorContent={children}>
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -237,6 +239,7 @@ export default function RootLayout({ children }) {
           }}
         />
         </VendorChrome>
+        </CareersChrome>
       </body>
     </html>
   );

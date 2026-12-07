@@ -1,0 +1,16 @@
+import { ThemeProvider } from "next-themes";
+import PublicCareers from "@/components/careers/PublicCareers";
+export const metadata = {
+  title: "Apply · ADESA Careers",
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
+export default async function ApplyPage({ params }) {
+  const { id } = await params;
+  const sites={ENERGY:'ADESA Energy',MEDIA:'ADESA Media',SERVICES:'ADESA Solutions',DISTRIBUTION:'ADESA Distribution',SOLUTIONS:'ADESA Solutions'};
+  return (
+    <ThemeProvider attribute="class" enableSystem={false} defaultTheme="dark">
+      <PublicCareers vacancyId={id} subsidiary={sites[process.env.RECRUITMENT_SITE] || ""} siteTheme="energy" />
+    </ThemeProvider>
+  );
+}

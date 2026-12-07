@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import PublicCareers from "@/components/careers/PublicCareers";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -34,7 +35,7 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
-export default function CareerSection() {
+export default function CareerSection({recruitmentEnabled=false}) {
   const { hero, about, jobs, benefits, principles, hiringSteps, cta } =
     siteConfig.careers;
 
@@ -226,6 +227,7 @@ export default function CareerSection() {
         </div>
       </section>
 
+      {recruitmentEnabled ? <div id="jobs"><PublicCareers subsidiary="ADESA Energy" siteTheme="energy" /></div> : (
       <section id="jobs" className="scroll-mt-28 py-20 sm:py-28">
         <div className="site-container">
           <Reveal className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
@@ -279,6 +281,7 @@ export default function CareerSection() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="bg-burnt-orange py-16 text-white sm:py-20">
         <Reveal className="site-container flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
@@ -290,10 +293,10 @@ export default function CareerSection() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a
-              href={cta.primaryCTA.href}
+              href={recruitmentEnabled ? "#jobs" : cta.primaryCTA.href}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-[#9a430f] transition hover:-translate-y-0.5 hover:bg-orange-50"
             >
-              {cta.primaryCTA.label}
+              {recruitmentEnabled ? "Explore open roles" : cta.primaryCTA.label}
               <ArrowRight className="h-4 w-4" />
             </a>
             <Link
