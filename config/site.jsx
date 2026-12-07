@@ -269,7 +269,7 @@ export const siteConfig = {
       {
         name: "Blessing Gbadeyan",
         role: "Group Chief Operating Officer",
-        bio: "Blessing Gbadeyan serves as Group Chief Operating Officer, coordinating operations and supporting the delivery of Adesa's business priorities. At Adesa Energy, her role brings focus to cross-functional collaboration, effective processes, and the execution of clean energy initiatives. She helps align day-to-day operations with the group's wider strategy, supporting consistent service delivery and sustainable growth as the business expands its energy solutions and partnerships.",
+        bio: "Blessing Gbadeyan serves as Group Chief Operating Officer, coordinating operations and supporting the delivery of Adesa's business priorities. At Adesa Energy, his role brings focus to cross-functional collaboration, effective processes, and the execution of clean energy initiatives. He helps align day-to-day operations with the group's wider strategy, supporting consistent service delivery and sustainable growth as the business expands its energy solutions and partnerships.",
         image: "/Blessing_Gbadeyan.png",
       },
       {
